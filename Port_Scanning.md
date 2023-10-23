@@ -77,3 +77,10 @@ _Please note that term “stealth” refers to the fact that, in the past, primi
 _firewalls would fail to log incomplete TCP connections. This is no longer the case_
 _with modern firewalls and even if the stealth moniker has stuck around, it could_
 _be misleading_
+
+```
+SCAN TECHNIQUES:
+  -sS/sT/sA/sW/sM: TCP SYN/Connect()/ACK/Window/Maimon scans
+  -sU: UDP Scan
+  -sN/sF/sX: TCP Null, FIN, and Xmas scans
+```
