@@ -55,3 +55,25 @@ _basic port scan when we are not in need of a fully-featured port scanner._
 (UNKNOWN) [10.11.1.115] 161 (snmp) open
 ```
 
+# Port Scanning with Nmap
+A default Nmap TCP scan will scan the 1000 most popular ports on a given machine.
+
+## Stealth / SYN Scanning
+
+* Default scan technique used when no scan technique is specified and the user has the required raw sockets privileges. (When a user running nmap does not have raw socket privileges, Nmap will default to the TCP connect scan)
+
+* SYN scanning is a TCP port scanning method that involves sending SYN packets to various ports
+on a target machine without completing a TCP handshake.
+
+* If a TCP port is open, a SYN-ACK should be sent back from the target machine, informing us that the port is open. At this point, the port
+scanner does not bother to send the final ACK to complete the three-way handshake.
+
+* Because the three-way handshake is never completed, the information is not passed to the
+application layer and as a result, will not appear in any application logs. 
+
+* A SYN scan is also faster and more efficient because fewer packets are sent and received.
+
+_Please note that term “stealth” refers to the fact that, in the past, primitive_
+_firewalls would fail to log incomplete TCP connections. This is no longer the case_
+_with modern firewalls and even if the stealth moniker has stuck around, it could_
+_be misleading_
